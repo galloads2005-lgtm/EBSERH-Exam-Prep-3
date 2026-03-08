@@ -42,13 +42,13 @@ export default function Home() {
         <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] -z-10" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+          <div className="flex flex-col items-center">
             
             <motion.div 
               initial="hidden"
               animate="visible"
               variants={stagger}
-              className="text-center lg:text-left order-2 lg:order-1"
+              className="text-center max-w-2xl mx-auto"
             >
               <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100/80 text-primary font-semibold text-sm mb-6 shadow-sm border border-blue-200">
                 <Target className="w-4 h-4" />
@@ -59,11 +59,11 @@ export default function Home() {
                 O caminho mais curto para sua aprovação na <span className="text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-600">EBSERH</span>
               </motion.h1>
               
-              <motion.p variants={fadeInUp} className="text-lg sm:text-xl text-slate-600 mb-10 text-balance max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              <motion.p variants={fadeInUp} className="text-lg sm:text-xl text-slate-600 mb-10 text-balance leading-relaxed">
                 Prepare-se com o material mais focado e assertivo do mercado. Domine o padrão de prova da EBSERH com nosso simulado exclusivo e garanta sua vaga.
               </motion.p>
               
-              <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <motion.div variants={fadeInUp} className="flex justify-center">
                 <Button 
                   onClick={scrollToOffer}
                   className="h-16 px-8 text-lg font-bold bg-[#16A34A] hover:bg-[#15803D] text-white rounded-xl shadow-xl shadow-green-600/25 hover:shadow-2xl hover:shadow-green-600/30 transition-all hover:-translate-y-1"
@@ -71,21 +71,13 @@ export default function Home() {
                   QUERO PASSAR NA EBSERH
                 </Button>
               </motion.div>
-              
-              <motion.div variants={fadeInUp} className="mt-6 flex items-center justify-center lg:justify-start gap-2 text-sm text-slate-500 font-medium">
-                <CheckCircle2 className="w-5 h-5 text-green-500" />
-                <span>Acesso Imediato</span>
-                <span className="mx-2">•</span>
-                <ShieldCheck className="w-5 h-5 text-blue-500" />
-                <span>Compra 100% Segura</span>
-              </motion.div>
             </motion.div>
 
             <motion.div 
               initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-              className="relative order-1 lg:order-2"
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
+              className="relative w-full max-w-md mx-auto mt-12"
             >
               <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-3xl transform rotate-3 scale-105" />
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white bg-white">
@@ -93,7 +85,7 @@ export default function Home() {
                 <img 
                   src={doctorImage} 
                   alt="Enfermeira estudando" 
-                  className="w-full h-auto object-cover aspect-auto md:aspect-[4/3]"
+                  className="w-full h-auto object-cover"
                 />
                 <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-8">
                   <div className="flex items-center gap-4 text-white">
@@ -109,6 +101,18 @@ export default function Home() {
               </div>
             </motion.div>
             
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="mt-12 flex items-center justify-center gap-2 text-sm text-slate-500 font-medium"
+            >
+              <CheckCircle2 className="w-5 h-5 text-green-500" />
+              <span>Acesso Imediato</span>
+              <span className="mx-2">•</span>
+              <ShieldCheck className="w-5 h-5 text-blue-500" />
+              <span>Compra 100% Segura</span>
+            </motion.div>
           </div>
         </div>
       </section>
