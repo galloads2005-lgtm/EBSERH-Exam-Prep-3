@@ -107,98 +107,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* OFERTA EXCLUSIVA - PRICING SECTION */}
-      <section className="py-24 bg-gradient-to-b from-slate-50 to-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-            className="relative"
-          >
-            {/* Badge de Oferta */}
-            <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-10">
-              <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-yellow-400 text-slate-900 font-black text-sm shadow-lg">
-                <span>👑</span>
-                <span>OFERTA EXCLUSIVA</span>
-              </div>
-            </div>
-
-            {/* Card Principal */}
-            <div className="border-4 border-yellow-400 rounded-3xl p-10 md:p-14 bg-white shadow-2xl">
-              
-              {/* Preço */}
-              <div className="text-center mb-12">
-                <p className="text-slate-500 text-sm font-semibold mb-2">INVESTIMENTO</p>
-                <div className="flex items-center justify-center gap-4 flex-wrap">
-                  <span className="text-2xl text-slate-400 line-through font-semibold">De R$ 178,00</span>
-                  <div className="text-center">
-                    <p className="text-slate-600 text-sm font-medium">Por apenas</p>
-                    <p className="text-5xl md:text-6xl font-black text-green-600">R$ 14,90</p>
-                    <p className="text-slate-600 text-sm mt-1">Economia de 92%</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* O que você vai receber */}
-              <div className="mb-12 space-y-4">
-                <h3 className="text-2xl font-black text-slate-900 text-center mb-8">O que você vai receber:</h3>
-                
-                <div className="grid md:grid-cols-2 gap-4">
-                  {[
-                    "✓ 300 Questões Simulado EBSERH",
-                    "✓ Gabarito Completo Comentado",
-                    "✓ Foco nos Temas Críticos",
-                    "✓ Nível de Dificuldade Real"
-                  ].map((item, i) => (
-                    <motion.div key={i} variants={fadeInUp} className="flex items-start gap-3 p-3 rounded-lg bg-slate-50">
-                      <span className="text-green-600 font-black text-lg shrink-0">✓</span>
-                      <span className="text-slate-700 font-medium">{item.replace('✓ ', '')}</span>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Bônus */}
-              <div className="mb-12 bg-amber-50 border-2 border-yellow-300 rounded-2xl p-8">
-                <h4 className="text-lg font-black text-slate-900 mb-6 flex items-center gap-2">
-                  <span>🎁</span>
-                  <span>BÔNUS EXCLUSIVOS (Valor: R$ 163,10)</span>
-                </h4>
-                
-                <div className="space-y-4">
-                  {[
-                    { emoji: "📋", title: "Checklist de Estudo para a EBSERH", desc: "Organize seus estudos semana por semana" },
-                    { emoji: "📝", title: "Mini Simulado Extra com 50 Questões", desc: "Questões adicionais para praticar ainda mais" },
-                    { emoji: "🏥", title: "Resumo Rápido do SUS", desc: "Conceitos essenciais em uma página" },
-                    { emoji: "⏰", title: "Cronograma de Estudo para a Semana da Prova", desc: "Como revisar efetivamente nos últimos dias" }
-                  ].map((bonus, i) => (
-                    <motion.div key={i} variants={fadeInUp} className="flex gap-4 pb-4 border-b border-yellow-200 last:border-b-0">
-                      <div className="text-2xl shrink-0">{bonus.emoji}</div>
-                      <div>
-                        <p className="font-bold text-slate-900">{bonus.title}</p>
-                        <p className="text-sm text-slate-600 mt-0.5">{bonus.desc}</p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-              {/* CTA Button */}
-              <motion.div variants={fadeInUp} className="flex flex-col gap-4">
-                <Button 
-                  onClick={() => setIsDialogOpen(true)}
-                  className="w-full h-16 text-lg font-black bg-[#16A34A] hover:bg-[#15803D] text-white rounded-xl shadow-xl shadow-green-600/30 hover:shadow-2xl hover:shadow-green-600/40 transition-all hover:-translate-y-1"
-                >
-                  GARANTIR MEU ACESSO AGORA
-                </Button>
-                <p className="text-center text-sm text-slate-500 font-medium">
-                  ✓ Acesso Imediato | ✓ Suporte por 7 Dias | ✓ Garantia de Satisfação
-                </p>
-              </motion.div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
       {/* O QUE VOCÊ VAI RECEBER */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -327,6 +235,98 @@ export default function Home() {
               />
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* OFERTA EXCLUSIVA - PRICING SECTION */}
+      <section className="py-24 bg-gradient-to-b from-slate-50 to-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
+            className="relative"
+          >
+            {/* Badge de Oferta */}
+            <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-10">
+              <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-yellow-400 text-slate-900 font-black text-sm shadow-lg">
+                <span>👑</span>
+                <span>OFERTA EXCLUSIVA</span>
+              </div>
+            </div>
+
+            {/* Card Principal */}
+            <div className="border-4 border-yellow-400 rounded-3xl p-10 md:p-14 bg-white shadow-2xl">
+              
+              {/* Preço */}
+              <div className="text-center mb-12">
+                <p className="text-slate-500 text-sm font-semibold mb-2">INVESTIMENTO</p>
+                <div className="flex items-center justify-center gap-4 flex-wrap">
+                  <span className="text-2xl text-slate-400 line-through font-semibold">De R$ 178,00</span>
+                  <div className="text-center">
+                    <p className="text-slate-600 text-sm font-medium">Por apenas</p>
+                    <p className="text-5xl md:text-6xl font-black text-green-600">R$ 14,90</p>
+                    <p className="text-slate-600 text-sm mt-1">Economia de 92%</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* O que você vai receber */}
+              <div className="mb-12 space-y-4">
+                <h3 className="text-2xl font-black text-slate-900 text-center mb-8">O que você vai receber:</h3>
+                
+                <div className="grid md:grid-cols-2 gap-4">
+                  {[
+                    "✓ 300 Questões Simulado EBSERH",
+                    "✓ Gabarito Completo Comentado",
+                    "✓ Foco nos Temas Críticos",
+                    "✓ Nível de Dificuldade Real"
+                  ].map((item, i) => (
+                    <motion.div key={i} variants={fadeInUp} className="flex items-start gap-3 p-3 rounded-lg bg-slate-50">
+                      <span className="text-green-600 font-black text-lg shrink-0">✓</span>
+                      <span className="text-slate-700 font-medium">{item.replace('✓ ', '')}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bônus */}
+              <div className="mb-12 bg-amber-50 border-2 border-yellow-300 rounded-2xl p-8">
+                <h4 className="text-lg font-black text-slate-900 mb-6 flex items-center gap-2">
+                  <span>🎁</span>
+                  <span>BÔNUS EXCLUSIVOS (Valor: R$ 163,10)</span>
+                </h4>
+                
+                <div className="space-y-4">
+                  {[
+                    { emoji: "📋", title: "Checklist de Estudo para a EBSERH", desc: "Organize seus estudos semana por semana" },
+                    { emoji: "📝", title: "Mini Simulado Extra com 50 Questões", desc: "Questões adicionais para praticar ainda mais" },
+                    { emoji: "🏥", title: "Resumo Rápido do SUS", desc: "Conceitos essenciais em uma página" },
+                    { emoji: "⏰", title: "Cronograma de Estudo para a Semana da Prova", desc: "Como revisar efetivamente nos últimos dias" }
+                  ].map((bonus, i) => (
+                    <motion.div key={i} variants={fadeInUp} className="flex gap-4 pb-4 border-b border-yellow-200 last:border-b-0">
+                      <div className="text-2xl shrink-0">{bonus.emoji}</div>
+                      <div>
+                        <p className="font-bold text-slate-900">{bonus.title}</p>
+                        <p className="text-sm text-slate-600 mt-0.5">{bonus.desc}</p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              {/* CTA Button */}
+              <motion.div variants={fadeInUp} className="flex flex-col gap-4">
+                <Button 
+                  onClick={() => setIsDialogOpen(true)}
+                  className="w-full h-16 text-lg font-black bg-[#16A34A] hover:bg-[#15803D] text-white rounded-xl shadow-xl shadow-green-600/30 hover:shadow-2xl hover:shadow-green-600/40 transition-all hover:-translate-y-1"
+                >
+                  GARANTIR MEU ACESSO AGORA
+                </Button>
+                <p className="text-center text-sm text-slate-500 font-medium">
+                  ✓ Acesso Imediato | ✓ Suporte por 7 Dias | ✓ Garantia de Satisfação
+                </p>
+              </motion.div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
