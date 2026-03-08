@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { LeadCaptureDialog } from "@/components/LeadCaptureDialog";
 import { Button } from "@/components/ui/button";
+import doctorImage from "@assets/Captura_de_tela_2026-03-08_032058_1772950889639.png";
 import { 
   CheckCircle2, 
   Target, 
@@ -90,7 +91,7 @@ export default function Home() {
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white bg-white">
                 {/* landing page hero confident nursing professional */}
                 <img 
-                  src="https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?auto=format&fit=crop&q=80&w=1200" 
+                  src={doctorImage} 
                   alt="Enfermeira estudando" 
                   className="w-full h-auto object-cover aspect-[4/3]"
                 />
