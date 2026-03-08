@@ -37,7 +37,7 @@ export default function Home() {
       <LeadCaptureDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />
 
       {/* HERO SECTION */}
-      <section className="relative pt-20 pb-28 lg:pt-32 lg:pb-40 overflow-hidden">
+      <section className="relative pt-20 pb-12 lg:pt-32 lg:pb-20 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-blue-50 to-white -z-10" />
         <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] -z-10" />
         
@@ -63,7 +63,7 @@ export default function Home() {
                 Prepare-se com o material mais focado e assertivo do mercado. Domine o padrão de prova da EBSERH com nosso simulado exclusivo e garanta sua vaga.
               </motion.p>
               
-              <motion.div variants={fadeInUp} className="flex justify-center">
+              <motion.div variants={fadeInUp} className="flex justify-center mb-4">
                 <Button 
                   onClick={scrollToOffer}
                   className="h-16 px-8 text-lg font-bold bg-[#16A34A] hover:bg-[#15803D] text-white rounded-xl shadow-xl shadow-green-600/25 hover:shadow-2xl hover:shadow-green-600/30 transition-all hover:-translate-y-1"
@@ -71,13 +71,26 @@ export default function Home() {
                   QUERO PASSAR NA EBSERH
                 </Button>
               </motion.div>
+
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="flex items-center justify-center gap-2 text-sm text-slate-500 font-medium"
+              >
+                <CheckCircle2 className="w-5 h-5 text-green-500" />
+                <span>Acesso Imediato</span>
+                <span className="mx-2">•</span>
+                <ShieldCheck className="w-5 h-5 text-blue-500" />
+                <span>Compra 100% Segura</span>
+              </motion.div>
             </motion.div>
 
             <motion.div 
               initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
-              className="relative w-full max-w-md mx-auto mt-12"
+              className="relative w-full max-w-md mx-auto mt-8"
             >
               <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-3xl transform rotate-3 scale-105" />
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white bg-white">
@@ -99,19 +112,6 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </motion.div>
-            
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="mt-12 flex items-center justify-center gap-2 text-sm text-slate-500 font-medium"
-            >
-              <CheckCircle2 className="w-5 h-5 text-green-500" />
-              <span>Acesso Imediato</span>
-              <span className="mx-2">•</span>
-              <ShieldCheck className="w-5 h-5 text-blue-500" />
-              <span>Compra 100% Segura</span>
             </motion.div>
           </div>
         </div>
