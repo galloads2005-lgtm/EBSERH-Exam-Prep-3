@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { LeadCaptureDialog } from "@/components/LeadCaptureDialog";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,11 @@ import {
 
 export default function Home() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const offerSectionRef = useRef<HTMLElement>(null);
+
+  const scrollToOffer = () => {
+    offerSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
@@ -59,7 +64,7 @@ export default function Home() {
               
               <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 <Button 
-                  onClick={() => setIsDialogOpen(true)}
+                  onClick={scrollToOffer}
                   className="h-16 px-8 text-lg font-bold bg-[#16A34A] hover:bg-[#15803D] text-white rounded-xl shadow-xl shadow-green-600/25 hover:shadow-2xl hover:shadow-green-600/30 transition-all hover:-translate-y-1"
                 >
                   QUERO PASSAR NA EBSERH
@@ -239,7 +244,7 @@ export default function Home() {
       </section>
 
       {/* OFERTA EXCLUSIVA - PRICING SECTION */}
-      <section className="py-24 bg-gradient-to-b from-slate-50 to-white">
+      <section ref={offerSectionRef} className="py-24 bg-gradient-to-b from-slate-50 to-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
