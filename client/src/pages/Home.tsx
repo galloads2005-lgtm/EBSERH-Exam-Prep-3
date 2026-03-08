@@ -42,13 +42,13 @@ export default function Home() {
         <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] -z-10" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
             
             <motion.div 
               initial="hidden"
               animate="visible"
               variants={stagger}
-              className="text-center lg:text-left"
+              className="text-center lg:text-left order-2 lg:order-1"
             >
               <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100/80 text-primary font-semibold text-sm mb-6 shadow-sm border border-blue-200">
                 <Target className="w-4 h-4" />
@@ -85,7 +85,7 @@ export default function Home() {
               initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-              className="relative hidden md:block"
+              className="relative order-1 lg:order-2"
             >
               <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-3xl transform rotate-3 scale-105" />
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white bg-white">
@@ -93,7 +93,7 @@ export default function Home() {
                 <img 
                   src={doctorImage} 
                   alt="Enfermeira estudando" 
-                  className="w-full h-auto object-cover aspect-[4/3]"
+                  className="w-full h-auto object-cover aspect-auto md:aspect-[4/3]"
                 />
                 <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-8">
                   <div className="flex items-center gap-4 text-white">
